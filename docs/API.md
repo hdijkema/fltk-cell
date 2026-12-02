@@ -277,3 +277,17 @@ library's declared API; inherited FLTK methods and private implementation helper
 are outside its scope. Keep it aligned with header changes. Windows is the local
 validation target; this reference does not establish macOS/Linux runtime or
 clean-machine distribution validation.
+
+## Table preview/menu drawers, SDK 0.1.1
+
+TableCellImageDrawer::alignment defaults to FL_ALIGN_CENTER and accepts left/right.
+It borrows Fl_Image*, retains native logical/device dimensions when it fits and
+only copies to shrink oversized images. It does not upscale small images. Existing
+TableCellSvgDrawer keeps its original fit/upscale behavior.
+
+TableCellMenuDrawer draws FLTK's own down arrow with common cell framing/state.
+Its value is ignored. The table owns click regions, native popup lifetime and
+actions; no button widget or event model is created. Both drawers require the GUI
+thread and a live borrowed image/style/value for draw(). See
+[source design](../src/fltk_cell.cpp.design.md) and
+[decision](adr/001-image-and-menu-cells.md).

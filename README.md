@@ -99,7 +99,7 @@ See [LICENSE](LICENSE). Dependencies retain their own licences.
 
 ## Release versions
 
-The current library version is **0.1.0**, identified by tag `v0.1.0`.
+The current development SDK is **0.1.1**. Published tag `v0.1.0` remains unchanged.
 Dependencies use named, tested releases: FLTK **1.4.5** (`release-1.4.5`),
 not a development branch or a moving `latest` reference. Local source/package
 paths remain available for development. Upgrade a dependency deliberately,
@@ -110,3 +110,7 @@ The workflow tests the platforms first and then creates a GitHub source release.
 For the first release, publish fltk-css before fltk-cell, which depends on its
 `v0.1.0` release. pgadmin-jr consumes those tags after publication. Release tags
 must remain immutable; do not move a published tag to different sources.
+
+SDK 0.1.1 adds TableCellImageDrawer for retained native-size/high-DPI previews and
+TableCellMenuDrawer for native menu-arrow cells. The table owns interaction. See
+[API](docs/API.md#table-previewmenu-drawers-sdk-011). No widget is allocated per cell.

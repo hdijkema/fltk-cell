@@ -78,4 +78,17 @@ class TableCellSvgDrawer : public TableCellDrawer {
 public:
     void draw(const CellContext&) const override;
 };
+// Borrowed image with native drawing size (including retained high-DPI data).
+// Fits down when necessary; alignment selects left/center/right. Never owns it.
+class TableCellImageDrawer : public TableCellDrawer {
+public:
+    Fl_Align alignment = FL_ALIGN_CENTER;
+    void draw(const CellContext&) const override;
+};
+// A native menu arrow inside a cell. The host table owns hit testing and menus;
+// this renderer only paints the supplied background/focus/disabled state.
+class TableCellMenuDrawer : public TableCellDrawer {
+public:
+    void draw(const CellContext&) const override;
+};
 }

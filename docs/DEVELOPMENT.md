@@ -46,3 +46,12 @@ The homepage and documentation header include a native HTML `details` dropdown
 before the theme button, linking to the other four library homepages. It uses
 ordinary links and works without JavaScript. Update both headers when the
 library list changes.
+
+## Style-table reuse, 0.1.1
+
+The image/menu drawers share existing frame/clipping rather than introducing a
+widget hierarchy. Typelior's native Fl_Table owns geometry and hit testing. Its
+four-scale partial/full repaint fixture also exercises these renderers with exact
+font images, floating/resizing and large row registries. No document engine or
+host style model is linked into this component. Core and installed consumer tests
+remain independently buildable. See [decision](adr/001-image-and-menu-cells.md).

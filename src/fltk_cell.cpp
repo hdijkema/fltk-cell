@@ -199,4 +199,34 @@ void TableCellSvgDrawer::draw(const CellContext& c) const
     std::unique_ptr<Fl_Image> sized((*image)->copy(w, h));
     if (sized) sized->draw(c.rect.x + (c.rect.w - w) / 2, c.rect.y + (c.rect.h - h) / 2);
 }
+// Preserve a high-DPI image's native data when it already fits the logical cell.
+// Only a genuinely oversized image needs a temporary fitted copy.
+void TableCellImageDrawer::draw(const CellContext& c) const
+{
+    frame(c);
+    Clip clip(c.rect);
+    const auto value=std::get_if<Fl_Image*>(&c.value);
+    if (!value || !*value || (*value)->w()<=0 || (*value)->h()<=0) return;
+    auto* image=*value;
+    const int available_w=std::max(0,c.rect.w-2*c.style.padding);
+    const int available_h=std::max(0,c.rect.h-2*c.style.padding);
+    const double scale=std::min({1.,double(available_w)/image->w(),double(available_h)/image->h()});
+    const int width=static_cast<int>(image->w()*scale),height=static_cast<int>(image->h()*scale);
+    if (width<1 || height<1) return;
+    std::unique_ptr<Fl_Image> fitted;
+    if (width!=image->w() || height!=image->h()) { fitted.reset(image->copy(width,height)); image=fitted.get(); }
+    const int x=(alignment&FL_ALIGN_LEFT) ? c.rect.x+c.style.padding :
+                (alignment&FL_ALIGN_RIGHT) ? c.rect.x+c.rect.w-c.style.padding-width : c.rect.x+(c.rect.w-width)/2;
+    if (image) image->draw(x,c.rect.y+(c.rect.h-height)/2);
+}
+void TableCellMenuDrawer::draw(const CellContext& c) const
+{
+    frame(c);
+    Clip clip(c.rect);
+    auto ink=c.state.selected ? c.style.selected_foreground : c.style.foreground;
+    if (!c.state.enabled) ink=fl_inactive(ink);
+    const int size=std::max(0,std::min({12,c.rect.w-4,c.rect.h-4}));
+    if (size>0) fl_draw_arrow(Fl_Rect(c.rect.x+(c.rect.w-size)/2,c.rect.y+(c.rect.h-size)/2,size,size),
+                              FL_ARROW_SINGLE,FL_ORIENT_DOWN,ink);
+}
 }
