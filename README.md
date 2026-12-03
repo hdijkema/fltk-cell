@@ -114,3 +114,12 @@ must remain immutable; do not move a published tag to different sources.
 SDK 0.1.1 adds TableCellImageDrawer for retained native-size/high-DPI previews and
 TableCellMenuDrawer for native menu-arrow cells. The table owns interaction. See
 [API](docs/API.md#table-previewmenu-drawers-sdk-011). No widget is allocated per cell.
+
+## Project license
+
+Original project code is licensed under **LGPL-2.0-only WITH FLTK-exception**, matching
+FLTK's LGPL version 2 plus its exception. See [LICENSE](LICENSE) for the full
+grant and [licensing scope](docs/LICENSING.md) for third-party boundaries.
+
+fltk-cell is based in part on the work of the
+[FLTK project](https://www.fltk.org/).
